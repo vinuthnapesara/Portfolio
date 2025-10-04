@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinuthna | Versatile Software Engineer</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for smooth text reveal effect */
+        .hero-text {
+            /* Initially place text far up and hide it */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                        transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth cubic transition */
+        }
+        
+        /* Custom font import for icons */
+        @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css");
+        
+        /* Cursor animation for the typewriter effect */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.5em; /* Adjust to match the line height of the text */
+            background-color: rgb(129, 140, 248); /* indigo-400 */
+            margin-left: 2px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* Base styles for the dynamic content container */
+        #content-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans antialiased">
+
+    <!-- Main Application Container -->
+    <div id="app" class="min-h-screen flex flex-col">
+
+        <!-- 1. Navigation Bar (Refined Structure) -->
+        <header class="sticky top-0 z-50 bg-gray-900/90 backdrop-blur-sm shadow-md">
+            <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                <!-- Name/Logo Link - Navigates to Home -->
+                <a href="#home" id="nav-home" class="text-2xl font-bold tracking-widest text-indigo-400">
+                    PV
+                </a>
+                <!-- Navigation Links -->
+                <div class="flex space-x-6 text-sm font-medium">
+                    <!-- Projects removed from here, accessible via CTA -->
+                    <a href="#certifications" id="nav-certifications" class="hover:text-indigo-400 transition duration-300">Certifications</a>
+                    <a href="#skills" id="nav-skills" class="hover:text-indigo-400 transition duration-300">Skills</a>
+                    <a href="#education" id="nav-about" class="hover:text-indigo-400 transition duration-300">Education</a>
+                    <a href="#about" id="nav-about" class="hover:text-indigo-400 transition duration-300">About Me</a>
+                    <a href="#contact" id="nav-contact" class="hover:text-indigo-400 transition duration-300">Contact</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- 2. Dynamic Content Container -->
+        <main id="content-container" class="flex-grow p-4">
+            <!-- Content for Home, Projects, About, Skills, Certifications, or Contact will be injected here by JavaScript -->
+        </main>
+
+        <!-- 3. Footer -->
+        <footer class="text-center py-4 text-gray-500 text-xs mt-auto">
+            &copy; 2025 PSLV. Built with Passion.
+        </footer>
+    </div>
+
+    <script>
+        // --- Configuration for Typewriter Effect ---
+        const titles = [
+            "Full-Stack Developer",
+            "Deep Learning & AI Specialist",
+            "Software Engineer",
+            "DSA & Competitive Programming Enthusiast"
+        ];
+        const typingSpeed = 100;
+        const erasingSpeed = 50;
+        const delayBetweenTitles = 1500;
+        
+        let titleIndex = 0;
+        let charIndex = 0;
+        let isTyping = true;
+        let typingTimeout;
+
+        function typeTitleEffect() {
+            const typewriterElement = document.getElementById('typewriter-text');
+            if (!typewriterElement) return;
+
+            const currentTitle = titles[titleIndex % titles.length];
+
+            if (isTyping) {
+                if (charIndex < currentTitle.length) {
+                    typewriterElement.textContent += currentTitle.charAt(charIndex);
+                    charIndex++;
+                    typingTimeout = setTimeout(typeTitleEffect, typingSpeed);
+                } else {
+                    isTyping = false;
+                    typingTimeout = setTimeout(typeTitleEffect, delayBetweenTitles);
+                }
+            } else {
+                if (charIndex > 0) {
+                    typewriterElement.textContent = currentTitle.substring(0, charIndex - 1);
+                    charIndex--;
+                    typingTimeout = setTimeout(typeTitleEffect, erasingSpeed);
+                } else {
+                    isTyping = true;
+                    titleIndex++;
+                    typingTimeout = setTimeout(typeTitleEffect, typingSpeed);
+                }
+            }
+        }
+        
+        function applyHeroAnimation() {
+            const elements = document.querySelectorAll('.hero-text');
+            elements.forEach((el, index) => {
+                const delayMs = index * 100;
+                setTimeout(() => {
+                    el.style.opacity = 1;
+                    el.style.transform = 'translateY(0)';
+                }, delayMs);
+            });
+            
+            setTimeout(typeTitleEffect, 500);
+        }
+
+        function clearTypingEffect() {
+            clearTimeout(typingTimeout);
+            titleIndex = 0;
+            charIndex = 0;
+            isTyping = true;
+        }
+
+        // --- Component Content Map (The "Pages") ---
+        const pageContent = {
+            home: `
+                <section id="hero-component" class="text-center max-w-5xl w-full py-20">
+                <!-- Profile Photo -->
+                <div class="mx-auto w-32 h-32 bg-gray-700 rounded-full mb-6 overflow-hidden shadow-lg border-4 border-indigo-500">
+                    <img src="Images/Vinuthna_P.jpg" alt="Profile Photo" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Name & Title -->
+                <h1 id="hero-name" class="hero-text text-5xl sm:text-7xl font-extrabold tracking-tight mb-2 text-white">
+                    Pesara Sri Lakshmi Vinuthna
+                </h1>
+
+                <!-- Dynamic Typewriter Title -->
+                <p id="hero-title-dynamic" class="hero-text text-xl sm:text-3xl font-light text-indigo-300 mb-8 delay-100 min-h-12 flex justify-center items-center">
+                    <span id="typewriter-text"></span>
+                    <span class="cursor">|</span>
+                </p>
+
+                <!-- Tagline -->
+                <p id="hero-tagline" class="hero-text max-w-2xl mx-auto text-gray-400 text-lg mb-10 delay-200">
+                    Transforming concepts into innovative, user-friendly applications.
+                </p>
+
+                <!-- CTA -->
+                <div id="hero-cta" class="hero-text mb-12 delay-300">
+                    <a href="#projects" class="inline-block px-8 py-3 text-lg font-semibold bg-indigo-600 text-white rounded-lg shadow-xl hover:bg-indigo-500 transition duration-300 transform hover:scale-105 router-link">
+                        Explore My Work
+                    </a>
+                </div>
+
+                <!-- 🔹 Quick Highlights -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mb-12">
+                    <!-- Projects -->
+                    <div class="p-5 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transform transition duration-300 text-center">
+                        <i class="fas fa-laptop-code text-indigo-400 text-4xl mb-3"></i>
+                        <p class="text-2xl font-extrabold text-white">10+</p>
+                        <p class="text-sm text-gray-400">Projects</p>
+                    </div>
+
+                    <!-- Certifications -->
+                    <div class="p-5 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transform transition duration-300 text-center">
+                        <i class="fas fa-award text-indigo-400 text-4xl mb-3"></i>
+                        <p class="text-2xl font-extrabold text-white">10+</p>
+                        <p class="text-sm text-gray-400">Certifications</p>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="p-5 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transform transition duration-300 text-center">
+                        <i class="fas fa-university text-indigo-400 text-4xl mb-3"></i>
+                        <p class="text-lg font-semibold text-white">B.Tech CSE</p>
+                        <p class="text-sm text-gray-400">NIT Andhra Pradesh</p>
+                    </div>
+
+                    <!-- Problem Solving -->
+                    <div class="p-5 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transform transition duration-300 text-center">
+                        <i class="fas fa-code text-indigo-400 text-4xl mb-3"></i>
+                        <p class="text-2xl font-extrabold text-white">500+</p>
+                        <p class="text-sm text-gray-400">Problems Solved</p>
+                    </div>
+                </div>
+
+                <!-- 🔹 Social Links -->
+                <div class="mt-12 hero-text delay-800">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Let’s Connect</h2>
+                    <div class="flex justify-center space-x-6">
+                        <a href="https://github.com/Vinuthna-Pesara" target="_blank" 
+                        class="text-gray-400 hover:text-indigo-400 text-2xl transform hover:scale-125 transition duration-300">
+                        <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/pesara-sri-lakshmi-vinuthna-106976290?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" 
+                        class="text-gray-400 hover:text-indigo-400 text-2xl transform hover:scale-125 transition duration-300">
+                        <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://leetcode.com/pslv2731" target="_blank" 
+                        class="text-gray-400 hover:text-indigo-400 text-2xl transform hover:scale-125 transition duration-300">
+                        <i class="fas fa-code"></i>
+                        </a>
+                        <a href="mailto:pslv2731@gmail.com" 
+                        class="text-gray-400 hover:text-indigo-400 text-2xl transform hover:scale-125 transition duration-300">
+                        <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            `,
+            projects: `
+                <section id="projects-component" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 min-h-[70vh]">
+                    <h2 class="text-5xl font-extrabold text-center text-indigo-400 mb-12">Projects and Open Source Contributions</h2>
+                    <p class="text-center text-gray-400 mb-16 max-w-3xl mx-auto">
+                        Here, you can see my projects and open-source contributions that highlight my skills in Deep Learning, NLP, Full Stack Development, and UI/UX design. I focus on solving practical problems and real-world applications.
+                    </p>
+                    <div class="space-y-24">
+                        <!-- Project 1: Inventory Chatbot (Full-Stack/AI) -->
+                        <div class="flex flex-col lg:flex-row items-center bg-gray-800 p-8 rounded-xl shadow-2xl transition duration-500 hover:shadow-indigo-500/50">
+                            <div class="lg:w-1/2 lg:pr-12 mb-6 lg:mb-0">
+                                <h3 class="text-3xl font-bold text-white mb-3">1. Inventory Management Chatbot</h3>
+                                <p class="text-indigo-300 mb-4 font-medium">NLP | Flask | TF-IDF | Cosine Similarity | Wikipedia API</p>
+                                <p class="text-gray-400 mb-6">
+                                    Developed an chatbot using Flask, NLP (TF-IDF, cosine similarity, NLTK), and the Wikipedia API to provide detailed insights about inventors and their inventions. Integrated web scraping and text preprocessing to ensure accurate, contextual responses.
+                                </p>
+                                <div class="space-x-4">
+                                    <a href="https://github.com/Vinuthna-Pesara/Inventor_Insights" target="_blank" class="text-indigo-400 hover:text-indigo-300"><i class="fab fa-github mr-2"></i>GitHub Repo</a>
+                                </div>
+                            </div>
+                            <div class="lg:w-1/2 rounded-lg overflow-hidden bg-gray-900 h-64 flex items-center justify-center border border-indigo-600">
+                                <img src="Images/Screenshot 2025-10-03 180539.png" alt="Project Screenshot" class="object-cover w-full h-full">
+                            </div>
+                        </div>
+
+                        <!-- Project 2: Detection and Classification -->
+                        <div class="flex flex-col lg:flex-row-reverse items-center bg-gray-800 p-8 rounded-xl shadow-2xl transition duration-500 hover:shadow-indigo-500/50">
+                            <div class="lg:w-1/2 lg:pl-12 mb-6 lg:mb-0">
+                                <h3 class="text-3xl font-bold text-white mb-3">2. Detection and Classification </h3>
+                                <p class="text-indigo-300 mb-4 font-medium">Deep Learning | Computer Vision | Faster R-CNN </p>
+                                <p class="text-gray-400 mb-6">
+                                    Built a complete deep learning system that combines object detection using Faster R-CNN and YOLOv8 with classification using ResNet50, DenseNet121, MobileNetV2, and EfficientNetB0. This system identifies and categorizes waste into four major classes, achieving about 99% accuracy. It includes steps for dataset preprocessing, model training, and performance evaluation for waste management applications.
+                                </p>
+                                <div class="flex space-x-4">
+                                    <a href="https://github.com/Vinuthna-Pesara/Detection_Classification" target="_blank" class="text-indigo-400 hover:text-indigo-300">
+                                        <i class="fab fa-github mr-2"></i>GitHub Repo
+                                    </a>
+                                    <a href="clasification_detection.pdf" target="_blank" class="text-indigo-400 hover:text-indigo-300">
+                                        <i class="fas fa-file-alt mr-2"></i>Conference Paper
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="lg:w-1/2 rounded-lg overflow-hidden bg-gray-900 border border-indigo-600 h-96 flex items-center justify-center">
+                                <img src="Images/Screenshot 2025-10-03 181614.png" alt="Project Screenshot" class="w-full h-full object-contain">
+                            </div>
+                        </div>
+
+                        <!-- Project 3: Open Source Contribution (Technical) -->
+                        <div class="flex flex-col lg:flex-row items-center bg-gray-800 p-8 rounded-xl shadow-2xl transition duration-500 hover:shadow-indigo-500/50">
+                            <div class="lg:w-1/2 lg:pr-12 mb-6 lg:mb-0">
+                                <h3 class="text-3xl font-bold text-white mb-3">3. Music-Recommendation-Using-Facial-Expressions</h3>
+                                <p class="text-indigo-300 mb-4 font-medium">Computer Vision | PySimpleGUI | UI/UX</p>
+                                <p class="text-gray-400 mb-6">
+                                    Improved UI for Music Recommendation through Facial Expressions. Upgraded the tool’s GUI using PySimpleGUI. Redesigned the layout and added emotion indicators, progress bars, and FPS counters for performance insight. This created a more engaging and informative user experience.
+                                <div class="space-x-4">
+                                    <a href="https://github.com/Vinuthna-Pesara/Music-Recommendation-Using-Facial-Expressions" target="_blank" class="text-indigo-400 hover:text-indigo-300"><i class="fab fa-github mr-2"></i>GitHub Repo</a>
+                                </div>
+                            </div>
+                            <div class="lg:w-1/2 rounded-lg overflow-hidden bg-gray-900 h-64 flex items-center justify-center border border-indigo-600">
+                                <img src="Images/471171396-c77caca4-d073-47f6-b567-0253ff1c8ae1.png" alt="Project Screenshot" class="object-cover w-full h-full">
+                            </div>
+                        </div>
+
+                        <!-- Project 4 -->
+                        <div class="flex flex-col lg:flex-row-reverse items-center bg-gray-800 p-8 rounded-xl shadow-2xl transition duration-500 hover:shadow-indigo-500/50">
+                            <div class="lg:w-1/2 lg:pl-12 mb-6 lg:mb-0">
+                                <h3 class="text-3xl font-bold text-white mb-3">4. Dev-Elevate </h3>
+                                <p class="text-indigo-300 mb-4 font-medium">Full Stack Development | JWT Authentication | Database Modeling </p>
+                                <p class="text-gray-400 mb-6">
+                                    Developed a JWT-secure newsletter and blog module. Designed backend models for users, blogs, and comments. Integrated TinyMCE for rich content editing. Connected frontend and backend routes to provide a smooth content publishing experience.
+                                </p>
+                                <div class="space-x-4">
+                                    <a href="https://github.com/Vinuthna-Pesara/Dev-Elevate" target="_blank" class="text-indigo-400 hover:text-indigo-300"><i class="fab fa-github mr-2"></i>GitHub Repo</a>
+                                </div>
+                            </div>
+                           <div class="lg:w-1/2 rounded-lg overflow-auto bg-gray-900 h-64 border border-indigo-600">
+                                <img src="Images/Screenshot 2025-08-03 225711.png" alt="Project Screenshot" class="w-full">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `,
+            education:`
+                <section id="education" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-900">
+                <h2 class="text-5xl font-extrabold text-center text-indigo-400 mb-12">Education & Achievements</h2>
+
+                <div class="max-w-4xl mx-auto space-y-8"> <!-- Reduced space between sections -->
+
+                    <!-- 1️⃣ Education Card -->
+                    <div class="flex items-center p-6 bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-lg hover:shadow-2xl transform hover:scale-105 transition duration-300">
+                        <div class="w-20 h-20 flex-shrink-0 mr-6">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/3/36/NIT_Andhra_Pradesh.png" alt="NIT AP Logo" class="w-full h-full object-contain border-indigo-400">
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-2xl font-semibold text-white mb-1">National Institute of Technology, Andhra Pradesh</p>
+                            <p class="text-gray-400 mb-1">Bachelor of Technology in Computer Science</p>
+                            <p class="text-gray-400 mb-2">Specialization: Software Engineering</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-6 bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-lg hover:shadow-2xl transform hover:scale-105 transition duration-300">
+                        <div class="w-20 h-20 flex-shrink-0 mr-6">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNnY-siGL394TP-tFbyrgra04eAa8wdXBO4A&s" alt="NIT AP Logo" class="w-full h-full object-contain border-indigo-400">
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-2xl font-semibold text-white mb-1">Resonance Junior College, Warangal</p>
+                            <p class="text-gray-400 mb-2">Intermediate Education (MPC)</p>
+                            <p class="text-white">Score: 97.3%</p>
+                        </div>
+                    </div>
+
+                    <!-- Competitive Exam Achievements -->
+                    <div class="p-6 bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300">
+                        <h3 class="text-2xl font-semibold text-indigo-400 mb-6 text-center">Competitive Exam Achievements</h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                            <!-- EAMCET -->
+                            <div class="p-4 bg-gray-800 rounded-xl shadow hover:shadow-xl transform hover:scale-105 transition duration-300">
+                                <p class="text-white font-bold text-lg">TS EAMCET</p>
+                                <p class="text-gray-300 text-sm">5000 Rank</p>
+                            </div>
+
+                            <!-- JEE Mains -->
+                            <div class="p-4 bg-gray-800 rounded-xl shadow hover:shadow-xl transform hover:scale-105 transition duration-300">
+                                <p class="text-white font-bold text-lg">JEE Mains</p>
+                                <p class="text-gray-300 text-sm">10119 Rank</p>
+                            </div>
+
+                            <!-- JEE Advanced -->
+                            <div class="p-4 bg-gray-800 rounded-xl shadow hover:shadow-xl transform hover:scale-105 transition duration-300">
+                                <p class="text-white font-bold text-lg">JEE Advanced</p>
+                                <p class="text-gray-300 text-sm">Qualified</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Areas of Interest -->
+                    <div class="p-6 bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 mt-8">
+                        <h3 class="text-2xl font-semibold text-indigo-400 mb-6 text-center">Areas of Interest & Skills</h3>
+
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <span class="bg-indigo-700 text-white px-3 py-1 rounded-full text-sm">Deep Learning</span>
+                            <span class="bg-indigo-700 text-white px-3 py-1 rounded-full text-sm">Artificial Intelligence</span>
+                            <span class="bg-indigo-700 text-white px-3 py-1 rounded-full text-sm">Machine Learning</span>
+                            <span class="bg-indigo-700 text-white px-3 py-1 rounded-full text-sm">Full-Stack Development</span>
+                            <span class="bg-indigo-700 text-white px-3 py-1 rounded-full text-sm">Software Engineering</span>
+                            <span class="bg-indigo-700 text-white px-3 py-1 rounded-full text-sm">Problem Solving</span>
+                            <span class="bg-indigo-700 text-white px-3 py-1 rounded-full text-sm">Competitive Programming</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            `,
+            certifications: `
+                <section id="certifications-component" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 min-h-[70vh]">
+                    <h2 class="text-5xl font-extrabold text-center text-indigo-400 mb-12">Certifications & Training</h2>
+                    <div class="max-w-4xl mx-auto space-y-6">
+
+                        <a href="certificates/1-2cc0cbc9-7a1a-4ced-a803-b786e5200068.pdf" target="_blank" class="block bg-gray-800 p-6 rounded-xl shadow-lg border-l-4 border-indigo-500 hover:bg-gray-700 transition">
+                            <h3 class="text-2xl font-semibold text-white"><i class="fas fa-robot text-indigo-400 mr-3"></i>Applied Generative AI – Infosys Springboard</h3>
+                            <p class="text-gray-400 mt-1">Understood methods utilized to implement AI-First Software Engineering and how to use AI models in SDLC phase</p>
+                        </a>
+
+                        <a href="certificates/1-2cc0cbc9-7a1a-4ced-a803-b786e5200068.pdf" target="_blank" class="block bg-gray-800 p-6 rounded-xl shadow-lg border-l-4 border-indigo-500 hover:bg-gray-700 transition">
+                            <h3 class="text-2xl font-semibold text-white"><i class="fas fa-lightbulb text-indigo-400 mr-3"></i>Artificial Intelligence Primer – Infosys Springboard</h3>
+                            <p class="text-gray-400 mt-1">Learned to apply and gauge knowledge in Artificial Intelligence.</p>
+                        </a>
+                        
+                        <a href="https://drive.google.com/file/d/1JC7O1cwRkgO1aWpxi-O8Zp1p82hIqN1u/view?usp=sharing" target="_blank" class="block bg-gray-800 p-6 rounded-xl shadow-lg border-l-4 border-indigo-500 hover:bg-gray-700 transition">
+                            <h3 class="text-2xl font-semibold text-white"><i class="fas fa-brain text-indigo-400 mr-3"></i>Deep Learning – NPTEL, IIT Ropar</h3>
+                            <p class="text-gray-400 mt-1">Gained knowledge of deep architectures used for solving various Vision and NLP tasks</p>
+                        </a>
+
+                        <a href="certificates/Pesara_Vinuthna_4822862.pdf" target="_blank" class="block bg-gray-800 p-6 rounded-xl shadow-lg border-l-4 border-indigo-500 hover:bg-gray-700 transition">
+                            <h3 class="text-2xl font-semibold text-white"><i class="fas fa-user-check text-indigo-400 mr-3"></i>TCS iON Career Edge – Young Professional</h3>
+                            <p class="text-gray-400 mt-1">Developed communication, collaboration, and digital literacy skills.</p>
+                        </a>
+                        
+                        <a href="certificates/Postman Certificate.pdf" target="_blank" class="block bg-gray-800 p-6 rounded-xl shadow-lg border-l-4 border-indigo-500 hover:bg-gray-700 transition">
+                            <h3 class="text-2xl font-semibold text-white"><i class="fas fa-network-wired text-indigo-400 mr-3"></i>Postman API Fundamentals – Postman</h3>
+                            <p class="text-gray-400 mt-1">Mastered basics of APIs and interacting with them using Postman</p>
+                        </a>
+                        
+                        <a href="certificates/1-93a829cc-490d-4f00-a78d-1d2f51b0b55c.pdf" target="_blank" class="block bg-gray-800 p-6 rounded-xl shadow-lg border-l-4 border-indigo-500 hover:bg-gray-700 transition">
+                            <h3 class="text-2xl font-semibold text-white"><i class="fas fa-file-alt text-indigo-400 mr-3"></i>Introduction to Natural Language Processing – Infosys Springboard</h3>
+                            <p class="text-gray-400 mt-1">Gained practical understanding of NLP concepts, techniques, tools, and their real-world business applications.</p>
+                        </a>
+
+                        <a href="https://www.hackerrank.com/profile/h422237" target="_blank" class="block bg-gray-800 p-6 rounded-xl shadow-lg border-l-4 border-indigo-500 hover:bg-gray-700 transition">
+                            <h3 class="text-2xl font-semibold text-white"><i class="fas fa-code text-indigo-400 mr-3"></i>Data Structures & Algorithms – HackerRank</h3>
+                            <p class="text-gray-400 mt-1">Practiced Data Structures & Algorithms on Hackerrank to enhance problem-solving, coding efficiency, and algorithmic thinking.</p>
+                        </a>
+
+                        <a href="https://www.codechef.com/users/psl_vinuthna" target="_blank" class="block bg-gray-800 p-6 rounded-xl shadow-lg border-l-4 border-indigo-500 hover:bg-gray-700 transition">
+                            <h3 class="text-2xl font-semibold text-white"><i class="fas fa-laptop-code text-indigo-400 mr-3"></i>Full-Stack Web Development – CodeChef</h3>
+                            <p class="text-gray-400 mt-1">Learned front-end and back-end web development using modern tools and frameworks.</p>
+                        </a>
+
+
+                    </div>
+                </section>
+
+            `,
+            skills: `
+                <section id="skills-component" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 min-h-[70vh]">
+                <h2 class="text-5xl font-extrabold text-center text-indigo-400 mb-16">Technical Expertise</h2>
+                <div class="max-w-4xl mx-auto bg-gray-800 p-8 rounded-xl shadow-2xl">
+                    <div class="space-y-8">
+
+                        <!-- Programming Languages -->
+                        <div>
+                            <h3 class="text-3xl font-bold text-indigo-300 mb-4 border-b border-indigo-700 pb-2">
+                                <i class="fas fa-code text-indigo-400 mr-3"></i>Programming Languages
+                            </h3>
+                            <p class="text-gray-400 text-lg">
+                                Python, Java, C, JavaScript, HTML, CSS
+                            </p>
+                        </div>
+
+                        <!-- Databases & Backend -->
+                        <div>
+                            <h3 class="text-3xl font-bold text-indigo-300 mb-4 border-b border-indigo-700 pb-2">
+                                <i class="fas fa-database text-indigo-400 mr-3"></i>Databases & Backend
+                            </h3>
+                            <p class="text-gray-400 text-lg">
+                                MySQL, MongoDB, DBMS, Operating Systems
+                            </p>
+                        </div>
+
+                        <!-- Frameworks & Libraries -->
+                        <div>
+                            <h3 class="text-3xl font-bold text-indigo-300 mb-4 border-b border-indigo-700 pb-2">
+                                <i class="fas fa-layer-group text-indigo-400 mr-3"></i>Frameworks & Libraries
+                            </h3>
+                            <p class="text-gray-400 text-lg">
+                                TensorFlow, PyTorch, Keras, OpenCV, NLTK, NumPy, Pandas, React.js, Node.js
+                            </p>
+                        </div>
+
+                        <!-- Tools & Version Control -->
+                        <div>
+                            <h3 class="text-3xl font-bold text-indigo-300 mb-4 border-b border-indigo-700 pb-2">
+                                <i class="fas fa-tools text-indigo-400 mr-3"></i>Tools & Version Control
+                            </h3>
+                            <p class="text-gray-400 text-lg">
+                                Git, GitHub, Postman, Selenium
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            `,
+            contact: `
+                <section id="contact-component" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 min-h-[70vh]">
+                    <h2 class="text-5xl font-extrabold text-center text-indigo-400 mb-12">Get In Touch</h2>
+                    <div class="max-w-2xl mx-auto bg-gray-800 p-10 rounded-xl shadow-2xl text-center">
+                        <p class="text-gray-400 mb-8 text-lg">
+                            I’m seeking full-time opportunities where I can apply my skills in AI and software development. I’m always open to new projects, collaborations, and innovative ideas.
+                        </p>
+                        
+                        <!-- Resume Download Button -->
+                        <a href="[Your_Resume_Link.pdf]" target="_blank" download class="inline-block mb-12 w-full md:w-auto px-10 py-4 text-xl font-bold bg-indigo-600 text-white rounded-lg shadow-xl hover:bg-indigo-500 transition duration-300 transform hover:scale-105">
+                            <i class="fas fa-download mr-3"></i> Download Resume (PDF)
+                        </a>
+                        
+                        <h3 class="text-3xl font-bold text-white mb-6 border-b border-indigo-700 pb-2">Connect with Me</h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Email -->
+                            <a href="mailto:pslv2731@gmail.com" class="bg-gray-700 p-4 rounded-lg flex items-center justify-center space-x-3 hover:bg-indigo-900 transition duration-300 group shadow-md">
+                                <i class="fas fa-envelope text-2xl text-indigo-400 group-hover:text-white"></i>
+                                <span class="text-white text-lg font-medium">Email Me</span>
+                            </a>
+                            <!-- LinkedIn -->
+                            <a href="https://www.linkedin.com/in/pesara-sri-lakshmi-vinuthna-106976290?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="bg-gray-700 p-4 rounded-lg flex items-center justify-center space-x-3 hover:bg-indigo-900 transition duration-300 group shadow-md">
+                                <i class="fab fa-linkedin text-2xl text-indigo-400 group-hover:text-white"></i>
+                                <span class="text-white text-lg font-medium">LinkedIn Profile</span>
+                            </a>
+                            <!-- GitHub -->
+                            <a href="https://github.com/Vinuthna-Pesara" target="_blank" class="bg-gray-700 p-4 rounded-lg flex items-center justify-center space-x-3 hover:bg-indigo-900 transition duration-300 group shadow-md">
+                                <i class="fab fa-github text-2xl text-indigo-400 group-hover:text-white"></i>
+                                <span class="text-white text-lg font-medium">GitHub</span>
+                            </a>
+                            <!-- LeetCode (New) -->
+                            <a href="https://leetcode.com/u/pslv2731/" target="_blank" class="bg-gray-700 p-4 rounded-lg flex items-center justify-center space-x-3 hover:bg-indigo-900 transition duration-300 group shadow-md">
+                                <i class="fas fa-code text-2xl text-yellow-400 group-hover:text-white"></i>
+                                <span class="text-white text-lg font-medium">LeetCode</span>
+                            </a>
+                        </div>
+
+                    </div>
+                </section>
+            `,
+            about: `
+                <!-- 🔹 About Section -->
+                <section id="about-component" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 min-h-[60vh]">
+                    <h2 class="text-5xl font-extrabold text-center text-indigo-400 mb-12">About Me</h2>
+
+                    <div class="max-w-3xl mx-auto bg-gray-800 p-10 rounded-3xl shadow-2xl hover:shadow-indigo-800/40 transition duration-500">
+                        <p class="text-gray-300 text-lg leading-relaxed text-justify">
+                            Hi, I’m Pesara Sri Lakshmi Vinuthna, 
+                            I am a final-year Computer Science Engineering student passionate about creating intelligent and scalable solutions. My skills include Deep Learning, Full-Stack Development, and Software Development, enabling me to take projects from concept to deployment through web interfaces built with React and Node.js. In my free time, I like exploring tech trivia, like how the C programming language was named after its predecessor, B.🧠
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 🔹 Recent Achievements Section -->
+                <section id="achievements-component" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                    <h2 class="text-4xl font-extrabold text-center text-indigo-400 mb-12">Recent Achievements</h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- HackerRank -->
+                        <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-2xl shadow-lg hover:shadow-indigo-700/40 transform hover:scale-105 transition duration-300">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-star text-yellow-400 text-3xl mr-4"></i>
+                                <h3 class="text-white font-bold text-xl">HackerRank 3★ Coder</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm">Earned recognition for problem-solving in Python, Java, and DSA challenges.</p>
+                        </div>
+
+                        <!-- Internship -->
+                        <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-2xl shadow-lg hover:shadow-indigo-700/40 transform hover:scale-105 transition duration-300">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-briefcase text-orange-400 text-3xl mr-4"></i>
+                                <h3 class="text-white font-bold text-xl">Infosys Springboard Intern</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm">Developing AI-Powered Identity Verification & Fraud Prevention projects using Aadhaar datasets.</p>
+                        </div>
+                        <!-- IndoML -->
+                        <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-2xl shadow-lg hover:shadow-indigo-700/40 transform hover:scale-105 transition duration-300">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-users text-green-400 text-3xl mr-4"></i>
+                                <h3 class="text-white font-bold text-xl">IndoML Datathon Participant</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm">Applied machine learning to tackle data-driven challenges in a competitive environment.</p>
+                        </div>
+
+                        <!-- GSSoC -->
+                        <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-2xl shadow-lg hover:shadow-indigo-700/40 transform hover:scale-105 transition duration-300">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-award text-pink-400 text-3xl mr-4"></i>
+                                <h3 class="text-white font-bold text-xl">GSSoC 2025 Contributor</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm">Contributed to open-source projects and enhanced my GitHub workflow and teamwork skills.</p>
+                        </div>
+
+                        <!-- Problem Solving -->
+                        <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-2xl shadow-lg hover:shadow-indigo-700/40 transform hover:scale-105 transition duration-300">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-laptop-code text-blue-400 text-3xl mr-4"></i>
+                                <h3 class="text-white font-bold text-xl">Problem Solving</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm">Solved 500+ problems on LeetCode & HackerRank, focusing on optimized and scalable solutions.</p>
+                        </div>
+
+                        <!-- JP Morgan -->
+                        <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-2xl shadow-lg hover:shadow-indigo-700/40 transform hover:scale-105 transition duration-300">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-trophy text-indigo-400 text-3xl mr-4"></i>
+                                <h3 class="text-white font-bold text-xl">JP Morgan Chase Semifinalist</h3>
+                            </div>
+                            <p class="text-gray-400 text-sm">Selected for solving real-world challenges through collaboration and innovation.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 🔹 Online Platforms Section -->
+                <section id="platforms-component" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                    <h2 class="text-4xl font-extrabold text-center text-indigo-400 mb-12">Platforms I Code On</h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 max-w-4xl mx-auto">
+
+                    <!-- LeetCode -->
+                    <a href="https://leetcode.com/pslv2731" target="_blank" 
+                    class="flex flex-col items-center justify-center bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-indigo-700/50 transform hover:scale-105 transition duration-300">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png" alt="LeetCode Logo" class="w-16 h-16 mb-3 object-contain">
+                        <p class="text-white font-semibold text-lg">LeetCode</p>
+                    </a>
+
+                    <!-- HackerRank -->
+                    <a href="https://www.hackerrank.com/h422237" target="_blank" 
+                    class="flex flex-col items-center justify-center bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-green-700/50 transform hover:scale-105 transition duration-300">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/65/HackerRank_logo.png" alt="HackerRank Logo" class="w-16 h-16 mb-3 object-contain">
+                        <p class="text-white font-semibold text-lg">HackerRank</p>
+                    </a>
+
+                    <!-- GeeksforGeeks -->
+                    <a href="https://www.geeksforgeeks.org/user/user_15wilrmemo3" target="_blank" 
+                    class="flex flex-col items-center justify-center bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-blue-700/50 transform hover:scale-105 transition duration-300">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/GeeksForGeeks_logo.png/1280px-GeeksForGeeks_logo.png" alt="GeeksforGeeks Logo" class="w-16 h-16 mb-3 object-contain">
+                        <p class="text-white font-semibold text-lg">GeeksforGeeks</p>
+                    </a>
+
+                </div>
+
+                </section>
+
+
+            `
+        };
+
+        // --- Routing and Initialization ---
+        
+        const contentContainer = document.getElementById('content-container');
+        
+        function loadPage(pageId) {
+            // Clear any active typing effects before switching content
+            clearTypingEffect(); 
+
+            // Get the HTML content for the requested page
+            const htmlContent = pageContent[pageId] || pageContent.home;
+            contentContainer.innerHTML = htmlContent;
+            
+            // Special handling for the Home component to restart animation
+            if (pageId === 'home') {
+                // Wait for the HTML injection to finish and elements to exist
+                setTimeout(applyHeroAnimation, 50); 
+            }
+            
+            // Update URL hash without forcing a full reload
+            history.pushState(null, null, `#${pageId}`);
+            
+            // Re-attach event listeners for internal links (like the CTA button)
+            attachRouterListeners();
+            
+            // Scroll to the top of the content container
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function attachRouterListeners() {
+            // Attach listener to all navigation links in the header
+            document.querySelectorAll('nav a').forEach(link => {
+                link.onclick = function(e) {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('href').substring(1);
+                    loadPage(pageId);
+                }
+            });
+            
+            // Attach listener to any internal links within the dynamic content (like the CTA button)
+            document.querySelectorAll('#content-container a.router-link').forEach(link => {
+                link.onclick = function(e) {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('href').substring(1);
+                    loadPage(pageId);
+                }
+            });
+        }
+
+        // Initialize: Load the correct page on load (or default to 'home')
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialHash = window.location.hash ? window.location.hash.substring(1) : 'home';
+            // Use a slight delay to ensure the DOM is fully ready
+            setTimeout(() => loadPage(initialHash), 10);
+            
+        });
+        
+        // Handle browser back/forward buttons
+        window.onpopstate = function() {
+            const pageId = window.location.hash ? window.location.hash.substring(1) : 'home';
+            loadPage(pageId);
+        };
+
+    </script>
+
+</body>
+</html>
